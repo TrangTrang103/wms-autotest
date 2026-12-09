@@ -26,7 +26,7 @@
 - Claude phải hỏi ý kiến trước khi sửa bất kỳ file nào trong project.
 - Kết quả case ERROR chỉ cần FE chặn bằng 1 trong 2 dạng (dòng đỏ hoặc popup).
 
-### Khám phá màn Rack (cho nhóm B), chưa code
+### Khám phá màn Rack (cho nhóm B)
 - Storage không có màn chi tiết. Rack quản lý ở `/wms/rack` (heading "Danh sách rack").
 - Lọc: `getByRole(SEARCHBOX, "Chọn storage để tìm kiếm")` → chọn `OPTION "<tên> (<mã>)"` (gợi ý tải chậm).
 - Nút "Thêm mới" → dialog "Thêm mới rack": Rack cha (`p-treeselect[formcontrolname=parentRack]`),
@@ -38,9 +38,16 @@
   - Storage còn rack thì không xóa được ("Không thể xóa storage đang được sử dụng trong rack.") → cleanup phải xóa rack trước.
   - Bấm nút trên dòng rack cũng mở dialog "Chi tiết rack" đè lên hộp xác nhận → phải bấm "Đóng" trước (nghi lỗi UI, cần báo dev).
 
+### Nhóm B: kết quả và lưu ý khi code
+- Toàn bộ project: 10/10 pass (A01, A03, A06, A07, A12, A33, B01, login, tiền điều kiện, smoke).
+- Ô số (p-inputnumber) có placeholder ở cả wrapper lẫn input -> lấy theo role textbox.
+- Bảng rack có 1 cột đầu trống (toggler cây) -> tìm cột "Mã rack" theo tiêu đề.
+- Dialog "Thêm mới rack" dùng chung component với "Chi tiết rack" -> bộ tự đóng lọc theo tiêu đề
+  "Chi tiết rack"; tên nút là " Đóng" (có ký tự icon) nên lọc theo text.
+
 ### Việc còn dở
-- [ ] Tạo `pages/RackPage` (openForStorage, addRacks, addChildRacks, rackCodes, deleteAllRacks).
-- [ ] Bỏ `openStorage` / `addRack` / `rackCodes` (đoán sai) khỏi `StorageConfigPage`.
-- [ ] `StorageFixture.cleanup`: xóa rack trước khi xóa storage.
-- [ ] Sửa B01 (`RackCodeGenerationTest`) dùng `RackPage`; chốt thêm 2 rack trong 1 lần hay 2 lần.
+- [x] Tạo `pages/RackPage` (openForStorage, addRacks, addChildRacks, rackCodes, deleteAllRacks). `addChildRacks` chưa có test dùng.
+- [x] Bỏ `openStorage` / `addRack` / `rackCodes` (đoán sai) khỏi `StorageConfigPage`.
+- [x] `StorageFixture.cleanup`: xóa rack trước khi xóa storage.
+- [x] Sửa B01 (`RackCodeGenerationTest`) dùng `RackPage`; chốt thêm 2 lần, mỗi lần 1 rack (kiểm tra đánh số nối tiếp).
 - [x] Đẩy repo lên GitHub: https://github.com/TrangTrang103/wms-autotest (public, theo lựa chọn của người dùng).

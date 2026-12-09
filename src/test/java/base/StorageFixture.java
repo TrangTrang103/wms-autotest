@@ -2,6 +2,7 @@ package base;
 
 import com.microsoft.playwright.Page;
 import data.StorageSpec;
+import pages.RackPage;
 import pages.StorageConfigPage;
 
 import java.util.ArrayList;
@@ -28,8 +29,16 @@ public class StorageFixture {
 
     public void cleanup(Page page) {
         StorageConfigPage ui = new StorageConfigPage(page, Config.baseUrl());
+        RackPage racks = new RackPage(page, Config.baseUrl());
         for (String name : created) {
             try {
+                if (!ui.exists(name)) {
+                    // chưa được tạo (ví dụ test validate báo lỗi) -> không cần xóa
+                    System.out.println("[Cleanup] Không thấy storage " + name + " trong danh sách, bỏ qua.");
+                    continue;
+                }
+                // Storage còn rack thì không xóa được ("Không thể xóa storage đang được sử dụng trong rack.")
+                racks.deleteAllRacks(name);
                 ui.deleteStorage(name);
             } catch (RuntimeException e) {
                 System.err.println("[Cleanup] Không xóa được storage " + name + ": " + e.getMessage());

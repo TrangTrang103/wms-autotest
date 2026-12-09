@@ -277,36 +277,4 @@ public class StorageConfigPage {
                 .filter(new Locator.FilterOptions().setHasText("Xóa storage thành công"))).isVisible();
         assertThat(rowByName(name)).hasCount(0);
     }
-
-    // ---------------------------------------------------------------- Nhóm B (CHƯA xác minh trên giao diện thật)
-
-    /** TODO: chưa xác minh màn chi tiết storage; hiện bấm vào ô tên trên dòng. */
-    public void openStorage(String name) {
-        openList();
-        Locator row = findRow(name);
-        if (row == null) {
-            throw new IllegalStateException("Không tìm thấy storage " + name);
-        }
-        row.getByRole(AriaRole.CELL, new Locator.GetByRoleOptions().setName(name).setExact(true)).first().click();
-    }
-
-    /** TODO: chưa xác minh — tên nút "Thêm rack" đang là giả định. */
-    public void addRack(String parentCode) {
-        if (parentCode != null && !parentCode.isBlank()) {
-            page.getByText(parentCode).first().click();
-        }
-        page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Thêm rack")).click();
-    }
-
-    /** TODO: chưa xác minh — data-testid rack-code-level-N là giả định. */
-    public List<String> rackCodes(int level) {
-        Locator codes = page.locator("[data-testid='rack-code-level-" + level + "']");
-        if (codes.count() > 0) {
-            return codes.allTextContents().stream().map(String::trim).filter(s -> !s.isEmpty()).toList();
-        }
-        return page.getByRole(AriaRole.ROW).allTextContents().stream()
-                .map(String::trim)
-                .filter(s -> !s.isEmpty())
-                .toList();
-    }
 }
