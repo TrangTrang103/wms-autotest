@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+.vscode/
+.env
+
+# Ảnh chụp/log khám phá trang bằng Playwright MCP (có thể chứa dữ liệu phiên đăng nhập)
+.playwright-mcp/
+# Cấu hình cục bộ của Claude Code
+.claude/
+*.log

@@ -1,0 +1,7 @@
+id,rackLevel1,rackLevel2,expected,messageContains
+A01,<levelChar><tt>.<yy>,,SUCCESS,
+A03,<levelChar>.<yy>,,ERROR,check trùng
+A06,R<tt>,R<tt>,ERROR,check trùng
+A07,R<tt>,S<tt>,SUCCESS,
+A12,A<tt>#,,ERROR,"Chỉ được nhập số, chữ không dấu, ký tự . - _ và các ký hiệu format hợp lệ!"
+A33,R<tt>,R<t>,ERROR,check trùng
