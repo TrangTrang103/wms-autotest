@@ -43,4 +43,4 @@
 - [ ] Bỏ `openStorage` / `addRack` / `rackCodes` (đoán sai) khỏi `StorageConfigPage`.
 - [ ] `StorageFixture.cleanup`: xóa rack trước khi xóa storage.
 - [ ] Sửa B01 (`RackCodeGenerationTest`) dùng `RackPage`; chốt thêm 2 rack trong 1 lần hay 2 lần.
-- [ ] Đẩy repo lên GitHub (private).
+- [x] Đẩy repo lên GitHub: https://github.com/TrangTrang103/wms-autotest (public, theo lựa chọn của người dùng).
