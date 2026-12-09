@@ -13,12 +13,13 @@ format mã rack / mã tray (mục 3.2.b của tài liệu).
   Không dùng XPath tuyệt đối, không dùng ref `eXX` của MCP trong code.
 - Mọi locator và thao tác UI nằm trong Page Object, test chỉ gọi method.
 - Test case dạng input/expected đặt trong `src/test/resources/*.csv`, dùng @CsvFileSource.
-- Không hard-code URL, tài khoản, mật khẩu. Đọc từ bmvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install"iến môi trường (BASE_URL, ...).
+- Không hard-code URL, tài khoản, mật khẩu. Đọc từ biến môi trường (BASE_URL, ...).
 - Dùng assertion của Playwright (`PlaywrightAssertions.assertThat`), không dùng Thread.sleep.
 - Case ghi chú "cần BA chốt" thì gắn `@Disabled("Chờ BA chốt: ...")`.
 - Mỗi test tự tạo dữ liệu riêng (tên có timestamp), không phụ thuộc test khác.
 
 ## Lệnh thường dùng
+- Cài trình duyệt cho Playwright (chạy 1 lần khi mới clone hoặc đổi version): `mvn exec:java -e -D exec.mainClass=com.microsoft.playwright.CLI -D exec.args="install"`
 - Chạy toàn bộ: `mvn test`
 - Chạy 1 class: `mvn test -Dtest=SmokeTest`
 - Xem browser: `HEADLESS=false mvn test` (Windows PowerShell: `$env:HEADLESS="false"; mvn test`)
