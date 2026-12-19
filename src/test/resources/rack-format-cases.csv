@@ -1,7 +1,51 @@
-id,rackLevel1,rackLevel2,expected,messageContains
-A01,<levelChar><tt>.<yy>,,SUCCESS,
-A03,<levelChar>.<yy>,,ERROR,check trùng
-A06,R<tt>,R<tt>,ERROR,check trùng
-A07,R<tt>,S<tt>,SUCCESS,
-A12,A<tt>#,,ERROR,"Chỉ được nhập số, chữ không dấu, ký tự . - _ và các ký hiệu format hợp lệ!"
-A33,R<tt>,R<t>,ERROR,check trùng
+id,rackLevel1,rackLevel2,rackLevel3,trayFormat,expected,messageContains
+A01,<levelChar><tt>.<yy>,,,,SUCCESS,
+A02,A<t>,,,,SUCCESS,
+A03,<levelChar>.<yy>,,,,ERROR,check trùng
+A04,RACK,,,,ERROR,check trùng
+A05,A<yy>-<yearIndex>,,,,SUCCESS,
+A06,A<yyyy>-<yearIndex>,,,,SUCCESS,
+A07,A<yearIndex>,,,,ERROR,check trùng
+A07b,<yearIndex><tt>,,,,ERROR,check trùng
+A08,<dd><mm><yearIndex>,,,,ERROR,check trùng
+A09,<yy><yyyy><yearIndex>,,,,SUCCESS,
+A10,<tt>-<yearIndex>,,,,SUCCESS,
+A12,<tt>-<tt>,,,,ERROR,Format mã chưa hợp lệ
+A13,<yy>-<yy>-<tt>,,,,ERROR,Format mã chưa hợp lệ
+A14,<yy>-<yearIndex>-<yearIndex>,,,,ERROR,Format mã chưa hợp lệ
+A15,A<tt>,<parentCode>-<parentCode>-<tt>,,,ERROR,Format mã chưa hợp lệ
+A16,A<tt>#,,,,ERROR,chữ không dấu
+A17,A <tt>,,,,ERROR,chữ không dấu
+A18,Ă<tt>,,,,ERROR,chữ không dấu
+A19,A@<tt>#,,,,ERROR,chữ không dấu
+A20,A_<tt>-<yy>.x,,,,SUCCESS,
+A21,A<xx><tt>,,,,ERROR,chữ không dấu
+A23,A<tt,,,,ERROR,chữ không dấu
+A24,"",,,,ERROR,trường bắt buộc
+A25,A#,,,,ERROR,chữ không dấu
+B01,<levelChar><tt>.<yy>,<levelChar><tt>.<yy>,,,SUCCESS,
+B02,R<tt>,R<tt>,,,ERROR,check trùng
+B03,R<tt>,S<tt>,,,SUCCESS,
+B04,R<tt>,,,,SUCCESS,
+B05,R<level>-<tt>,R<level>-<tt>,,,SUCCESS,
+B06,R<levelChar>-<tt>,R<levelChar>-<tt>,,,SUCCESS,
+B07,A<tt>,<parentCode>-<tt>,,,SUCCESS,
+B08,R<tt>,R<t>,,,ERROR,check trùng
+B09,R<yy>-<tt>,R<yy>-<yearIndex>,,,ERROR,check trùng
+B10,R<yy>-<t>,R<yy>-<yearIndex>,,,ERROR,check trùng
+B11,R<tt>,S<t>,,,SUCCESS,
+B12,R-<tt>,R.<tt>,,,SUCCESS,
+B13,R<tt>.<yy>,R<tt>.<yyyy>,,,SUCCESS,
+B14,R<tt>,R<tt>.<yy>,,,SUCCESS,
+B15,A<tt>,B<tt>,B<t>,,ERROR,check trùng
+B17,A<tt>,B<tt>,C<tt>,,SUCCESS,
+B18,R<yy>-<yearIndex>,R<yy>-<yearIndex>,,,ERROR,check trùng
+B19,<levelChar><yy>-<yearIndex>,<levelChar><yy>-<yearIndex>,,,SUCCESS,
+B20,<parentCode><tt>,,,,SUCCESS,
+D01,<levelChar><tt>.<yy>,,,<parentCode>-<tt>,SUCCESS,
+D03,<levelChar><tt>.<yy>,,,<parentCode>-<yy>,ERROR,Format mã chưa hợp lệ
+D04,<levelChar><tt>.<yy>,,,T<level><tt>,ERROR,Format mã chưa hợp lệ
+D05,<levelChar><tt>.<yy>,,,<levelChar><tt>,ERROR,Format mã chưa hợp lệ
+D08,<levelChar><tt>.<yy>,,,<tt>-<tt>,ERROR,Format mã chưa hợp lệ
+D09,<levelChar><tt>.<yy>,,,T<tt>$,ERROR,chữ không dấu
+D14,<levelChar><tt>.<yy>,,,T<yearIndex>,ERROR,Format mã chưa hợp lệ

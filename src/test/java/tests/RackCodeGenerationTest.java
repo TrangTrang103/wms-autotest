@@ -11,11 +11,11 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-/** Nhóm B: sinh mã rack. Mỗi test tự tạo storage riêng (tiền điều kiện) và được dọn sau khi chạy. */
+/** Mục C: sinh mã rack. Mỗi test tự tạo storage riêng (tiền điều kiện) và được dọn sau khi chạy. */
 class RackCodeGenerationTest extends BaseTest {
 
     @Test
-    @DisplayName("B01")
+    @DisplayName("C01")
     void defaultFormat_level1_generatesA01_A02() {
         // Tiền điều kiện: tạo storage với format mặc định <levelChar><tt>.<yy>
         StorageSpec spec = storages.create(page, StorageSpec.defaults());

@@ -24,3 +24,4 @@ class LoginAndOpenStorageTest extends BaseTest {
         assertThat(page).not().hasURL(Pattern.compile(".*/login.*"));
     }
 }
+
