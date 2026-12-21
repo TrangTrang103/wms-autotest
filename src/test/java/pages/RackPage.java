@@ -46,7 +46,8 @@ public class RackPage {
 
     /** Mở màn rack và lọc theo storage (tên storage = mã storage với dữ liệu AUTOTEST). */
     public void openForStorage(String storageName) {
-        page.navigate(rackUrl);
+        // Chờ danh sách chưa lọc tải xong trước, để response bắt được ở dưới chắc chắn là của lần lọc.
+        page.waitForResponse(RACK_LIST_LOADED, () -> page.navigate(rackUrl));
         assertThat(page.getByRole(AriaRole.HEADING, new Page.GetByRoleOptions().setName("Danh sách rack")))
                 .isVisible();
         page.getByRole(AriaRole.SEARCHBOX, new Page.GetByRoleOptions().setName("Chọn storage để tìm kiếm"))
@@ -55,7 +56,39 @@ public class RackPage {
                 .filter(new Locator.FilterOptions().setHasText(storageName + " ("))
                 .first();
         page.waitForResponse(RACK_LIST_LOADED, option::click);
-        waitForRows();
+        waitForFilteredRows(storageName);
+    }
+
+    /**
+     * Sau khi lọc, bảng và chữ phân trang có thể còn giữ dữ liệu chưa lọc một lúc (ví dụ storage không có rack
+     * mà phân trang vẫn ghi "1 đến 40"). Chờ đến khi: tổng số trên phân trang (không hiển thị thì coi là 0) khớp
+     * số dòng đang có, và mọi dòng đều thuộc storage đang lọc.
+     */
+    private void waitForFilteredRows(String storageName) {
+        int storageColumn = columnIndex("Tên storage");
+        page.waitForCondition(() -> {
+            int expected = 0;
+            if (pageInfo().count() > 0) {
+                var m = PAGE_INFO_NUMBERS.matcher(pageInfo().first().textContent());
+                if (m.find() && Integer.parseInt(m.group(3)) > 0) {
+                    expected = Integer.parseInt(m.group(2)) - Integer.parseInt(m.group(1)) + 1;
+                }
+            }
+            List<Locator> rows = rackRows().all();
+            return rows.size() == expected && rows.stream().allMatch(row ->
+                    row.locator("td").nth(storageColumn).innerText().contains(storageName));
+        });
+    }
+
+    /** Vị trí cột theo tiêu đề (bảng có 1 cột đầu trống cho toggler cây nên không đoán chỉ số). */
+    private int columnIndex(String header) {
+        List<String> headers = page.locator("rack-management p-treetable thead th").allInnerTexts()
+                .stream().map(String::trim).toList();
+        int index = headers.indexOf(header);
+        if (index < 0) {
+            throw new IllegalStateException("Không thấy cột \"" + header + "\", tiêu đề hiện có: " + headers);
+        }
+        return index;
     }
 
     private Locator pageInfo() {
@@ -87,13 +120,7 @@ public class RackPage {
 
     /** Mã rack (cột "Mã rack") của các dòng đang hiển thị, theo thứ tự trên bảng. */
     public List<String> rackCodes() {
-        // Bảng có 1 cột đầu trống (toggler cây) nên tìm vị trí cột theo tiêu đề, không đoán chỉ số.
-        List<String> headers = page.locator("rack-management p-treetable thead th").allInnerTexts()
-                .stream().map(String::trim).toList();
-        int codeColumn = headers.indexOf("Mã rack");
-        if (codeColumn < 0) {
-            throw new IllegalStateException("Không thấy cột \"Mã rack\", tiêu đề hiện có: " + headers);
-        }
+        int codeColumn = columnIndex("Mã rack");
         return rackRows().all().stream()
                 .map(row -> row.locator("td").nth(codeColumn).innerText().trim())
                 .toList();

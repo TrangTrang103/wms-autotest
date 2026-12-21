@@ -40,7 +40,8 @@ public class StorageFixture {
                 // Storage còn rack thì không xóa được ("Không thể xóa storage đang được sử dụng trong rack.")
                 racks.deleteAllRacks(name);
                 ui.deleteStorage(name);
-            } catch (RuntimeException e) {
+            } catch (RuntimeException | AssertionError e) {
+                // Assertion của Playwright ném AssertionFailedError (là Error): chỉ ghi log, không làm fail test
                 System.err.println("[Cleanup] Không xóa được storage " + name + ": " + e.getMessage());
             }
         }

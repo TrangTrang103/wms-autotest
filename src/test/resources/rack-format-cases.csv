@@ -5,15 +5,15 @@ A03,<levelChar>.<yy>,,,,ERROR,check trùng
 A04,RACK,,,,ERROR,check trùng
 A05,A<yy>-<yearIndex>,,,,SUCCESS,
 A06,A<yyyy>-<yearIndex>,,,,SUCCESS,
-A07,A<yearIndex>,,,,ERROR,check trùng
-A07b,<yearIndex><tt>,,,,ERROR,check trùng
-A08,<dd><mm><yearIndex>,,,,ERROR,check trùng
+A07,A<yearIndex>,,,,ERROR,cần dùng kết hợp với
+A07b,<yearIndex><tt>,,,,ERROR,cần dùng kết hợp với
+A08,<dd><mm><yearIndex>,,,,ERROR,cần dùng kết hợp với
 A09,<yy><yyyy><yearIndex>,,,,SUCCESS,
 A10,<tt>-<yearIndex>,,,,SUCCESS,
-A12,<tt>-<tt>,,,,ERROR,Format mã chưa hợp lệ
-A13,<yy>-<yy>-<tt>,,,,ERROR,Format mã chưa hợp lệ
-A14,<yy>-<yearIndex>-<yearIndex>,,,,ERROR,Format mã chưa hợp lệ
-A15,A<tt>,<parentCode>-<parentCode>-<tt>,,,ERROR,Format mã chưa hợp lệ
+A12,<tt>-<tt>,,,,ERROR,chỉ được xuất hiện 1 lần
+A13,<yy>-<yy>-<tt>,,,,ERROR,chỉ được xuất hiện 1 lần
+A14,<yy>-<yearIndex>-<yearIndex>,,,,ERROR,chỉ được xuất hiện 1 lần
+A15,A<tt>,<parentCode>-<parentCode>-<tt>,,,ERROR,chỉ được xuất hiện 1 lần
 A16,A<tt>#,,,,ERROR,chữ không dấu
 A17,A <tt>,,,,ERROR,chữ không dấu
 A18,Ă<tt>,,,,ERROR,chữ không dấu
@@ -44,8 +44,8 @@ B19,<levelChar><yy>-<yearIndex>,<levelChar><yy>-<yearIndex>,,,SUCCESS,
 B20,<parentCode><tt>,,,,SUCCESS,
 D01,<levelChar><tt>.<yy>,,,<parentCode>-<tt>,SUCCESS,
 D03,<levelChar><tt>.<yy>,,,<parentCode>-<yy>,ERROR,Format mã chưa hợp lệ
-D04,<levelChar><tt>.<yy>,,,T<level><tt>,ERROR,Format mã chưa hợp lệ
-D05,<levelChar><tt>.<yy>,,,<levelChar><tt>,ERROR,Format mã chưa hợp lệ
-D08,<levelChar><tt>.<yy>,,,<tt>-<tt>,ERROR,Format mã chưa hợp lệ
+D04,<levelChar><tt>.<yy>,,,T<level><tt>,ERROR,Mã tray không áp dụng ký hiệu
+D05,<levelChar><tt>.<yy>,,,<levelChar><tt>,ERROR,Mã tray không áp dụng ký hiệu
+D08,<levelChar><tt>.<yy>,,,<tt>-<tt>,ERROR,chỉ được xuất hiện 1 lần
 D09,<levelChar><tt>.<yy>,,,T<tt>$,ERROR,chữ không dấu
-D14,<levelChar><tt>.<yy>,,,T<yearIndex>,ERROR,Format mã chưa hợp lệ
+D14,<levelChar><tt>.<yy>,,,T<yearIndex>,ERROR,cần dùng kết hợp với
